@@ -1,5 +1,5 @@
 // Business Intelligence Scanner V2: pure scoring, no network or personal data.
-export const VERSION = '2.0';
+export const VERSION = '2.1';
 export const QUESTIONS = [
 ['industry','What industry does your company operate in?',['Manufacturing','Distribution / logistics','Retail','Real estate','Financial services','Professional services','Healthcare','Other']],
 ['size','How many employees does your company have?',['1–9','10–49','50–249','250+']],
@@ -27,13 +27,13 @@ export const QUESTIONS = [
 ['history','Is historical business data accessible for analysis?',['No','Partly','Yes']],
 ['security','Are sensitive data and system permissions properly controlled?',['No','Partly','Yes']],
 ['staff','Are employees prepared to adopt new technology?',['No','Partly','Yes']],
-['management','Is management committed to digital transformation?',['No','Partly','Yes']],
+['age','How long has your company been operating?',['Less than 2 years','2–5 years','6–10 years','11–20 years','More than 20 years']],
 ['outcome','What measurable result would justify investing in AI?',['Hours saved','Cost reduction','Revenue increase','Fewer errors','Lower risk','Faster decisions','Not sure']],
 ['budget','What is your anticipated implementation budget (CAD)?',['Under $2,500','$2,500–$10,000','$10,000–$50,000','Over $50,000','Undecided','Prefer not to say']],
 ['timeline','When would you like to implement a solution?',['Within 30 days','1–3 months','3–6 months','Later','Exploring only','Prefer not to say']]
 ].map(([id,prompt,options],i)=>({id,prompt,options,optional:i>=27}));
 const maturity=['process','bottlenecks','manual','errors','losses','integration','quality','duplicates','visibility'];
-const readiness=['quality','integration','history','security','staff','management'];
+const readiness=['quality','integration','history','security','staff'];
 const opportunities=['forecast','documents','monitoring','agents'];
 function average(a,keys){const values=keys.map(k=>a[k]).filter(Number.isInteger);return values.length?Math.round(50*values.reduce((s,v)=>s+v,0)/values.length):null;}
 export function assess(a){
