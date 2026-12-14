@@ -26,7 +26,7 @@ export const esQuestions=[
 ['¿Están disponibles los datos históricos para su análisis?','No|Parcialmente|Sí'],
 ['¿Están debidamente controlados los datos sensibles y los permisos?','No|Parcialmente|Sí'],
 ['¿Están preparados los empleados para adoptar nuevas tecnologías?','No|Parcialmente|Sí'],
-['¿Está comprometida la dirección con la transformación digital?','No|Parcialmente|Sí'],
+['¿Cuánto tiempo lleva operando su empresa?','Menos de 2 años|2–5 años|6–10 años|11–20 años|Más de 20 años'],
 ['¿Qué resultado medible justificaría invertir en IA?','Horas ahorradas|Reducción de costos|Aumento de ingresos|Menos errores|Menor riesgo|Decisiones más rápidas|No estoy seguro'],
 ['¿Cuál es su presupuesto previsto de implementación (CAD)?','Menos de 2.500 $|2.500–10.000 $|10.000–50.000 $|Más de 50.000 $|Sin decidir|Prefiero no responder'],
 ['¿Cuándo desea implementar una solución?','En 30 días|1–3 meses|3–6 meses|Más adelante|Solo explorando|Prefiero no responder']
