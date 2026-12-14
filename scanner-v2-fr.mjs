@@ -26,7 +26,7 @@ export const frQuestions = [
 ['Les données historiques sont-elles accessibles pour analyse?','Non|Partiellement|Oui'],
 ['Les données sensibles et les permissions sont-elles bien contrôlées?','Non|Partiellement|Oui'],
 ['Les employés sont-ils prêts à adopter de nouvelles technologies?','Non|Partiellement|Oui'],
-['La direction soutient-elle la transformation numérique?','Non|Partiellement|Oui'],
+['Depuis combien de temps votre entreprise est-elle en activité?','Moins de 2 ans|2–5 ans|6–10 ans|11–20 ans|Plus de 20 ans'],
 ['Quel résultat mesurable justifierait un investissement en IA?','Heures économisées|Réduction des coûts|Hausse des revenus|Moins d’erreurs|Réduction des risques|Décisions plus rapides|Incertain'],
 ['Quel budget prévoyez-vous pour la mise en œuvre (CAD)?','Moins de 2 500 $|2 500–10 000 $|10 000–50 000 $|Plus de 50 000 $|Indécis|Préfère ne pas répondre'],
 ['Quand souhaitez-vous mettre en œuvre une solution?','Dans les 30 jours|1–3 mois|3–6 mois|Plus tard|Exploration seulement|Préfère ne pas répondre']
