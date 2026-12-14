@@ -1,0 +1,33 @@
+import {QUESTIONS,assess} from './scanner-v2.mjs';
+const host=document.getElementById('business-scanner');
+if(host){
+const answers=Object.create(null);let step=-1,started=false;
+const emit=event=>{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event});};
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
+function button(text,fn,cls='button'){const b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b;}
+function focusTitle(){const h=host.querySelector('h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}}
+function render(focus=false){
+ host.replaceChildren(el('h2','Business Intelligence Scanner'),el('p','Free, indicative self-assessment. Not an audit or guarantee of savings. No registration required. Answers remain in this browser unless you choose to share them.','diagnostic-note'));
+ if(step<0){host.append(el('p','Discover business improvements, AI opportunities and integration needs in up to 30 short questions.'),button('Start assessment',()=>{step=0;if(!started){emit('bis_start');started=true;}render(true);}));return;}
+ if(step<QUESTIONS.length){
+ const q=QUESTIONS[step],p=el('p', 'Question '+(step+1)+' of '+QUESTIONS.length,'bis-progress');p.setAttribute('aria-live','polite');
+ const bar=el('progress');bar.max=QUESTIONS.length;bar.value=step;bar.setAttribute('aria-label','Assessment progress');host.append(p,bar,el('h3',q.prompt));
+ const form=el('form');const group=el('fieldset');group.append(el('legend','Select one answer'+(q.optional?' (optional)':'')));
+ const next=el('button',step===QUESTIONS.length-1?'See my results':'Next','button');next.type='submit';next.disabled=answers[q.id]==null&&!q.optional;
+ q.options.forEach((o,i)=>{const label=el('label');const input=el('input');input.type='radio';input.name=q.id;input.value=String(i);input.checked=answers[q.id]===i;input.addEventListener('change',()=>{answers[q.id]=i;next.disabled=false;});label.append(input,document.createTextNode(' '+o));group.append(label);});
+ form.append(group,button('Back',()=>{step--;render(true);},'bis-reset'),' ',next);
+ if(q.optional)form.append(' ',button('Skip',()=>{delete answers[q.id];advance();},'bis-reset'));
+ form.addEventListener('submit',e=>{e.preventDefault();if(answers[q.id]!=null||q.optional)advance();});host.append(form);
+ }else{
+ const r=assess(answers);host.append(el('h3','Your assessment results'));
+ for(const [label,value] of [['Business maturity',r.businessMaturity],['AI readiness',r.aiReadiness],['AI opportunity (selected use cases)',r.aiOpportunity]]){const row=el('div',undefined,'bis-meter-row');const bar=el('progress');bar.max=100;bar.value=value;bar.setAttribute('aria-label',label);row.append(el('span',label+' — '+value+'/100'),bar);host.append(row);}
+ host.append(el('h3','Suggested next step'),el('p',r.deploymentGate));const list=el('ul');r.recommendations.forEach(v=>list.append(el('li',v)));host.append(list,el('p','Recommendations are based on your answers and require validation with actual business data.','diagnostic-note'));
+ const share=el('label');const check=el('input');check.type='checkbox';share.append(check,document.createTextNode(' Include my scores and answers in my consulting inquiry (optional).'));host.append(share);
+ const a=el('a','Discuss your results','button');a.href='#diagnostic-request';a.addEventListener('click',()=>{emit('bis_assessment_click');if(!check.checked)return;const field=document.querySelector('#consulting-inquiry textarea[name="message"]');if(!field)return;const summary='Assessment V2 — maturity '+r.businessMaturity+'/100; AI readiness '+r.aiReadiness+'/100; AI opportunity '+r.aiOpportunity+'/100.\n'+QUESTIONS.map(q=>q.prompt+' '+(r.answers[q.id]??'Skipped')).join('\n');if(!field.value.includes(summary)){const combined=(field.value?field.value+'\n\n':'')+summary;if(field.maxLength<0||combined.length<=field.maxLength)field.value=combined;else window.alert('The inquiry is too long to include the assessment. Your existing text was preserved.');}});host.append(a,' ',button('Back',()=>{step--;render(true);},'bis-reset'),' ',button('Start again',()=>{for(const k of Object.keys(answers))delete answers[k];step=-1;started=false;render();},'bis-reset'));
+ }
+ if(focus)focusTitle();
+}
+function advance(){step++;if(step===QUESTIONS.length)emit('bis_complete');render(true);}
+for(const parent of [document.querySelector('#about .hero-copy'),document.querySelector('#consulting .experience-intro .contact-links')]){if(parent){const a=el('a','Assess your business — free','button bis-entry');a.href='#business-scanner';parent.append(' ',a);}}
+render();
+}
