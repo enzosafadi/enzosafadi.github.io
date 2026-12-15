@@ -1,0 +1,43 @@
+// French locale; option indices remain identical to the canonical English schema.
+export const frQuestions = [
+['Dans quel secteur votre entreprise exerce-t-elle?','Fabrication|Distribution / logistique|Commerce de détail|Immobilier|Services financiers|Services professionnels|Santé|Autre'],
+['Combien de personnes votre entreprise emploie-t-elle?','1–9|10–49|50–249|250+'],
+['Quel service nécessite le plus d’améliorations?','Opérations|Finances|Ventes / service|TI / données|Chaîne d’approvisionnement|RH|Autre'],
+['Quel est votre objectif principal?','Réduire les coûts|Augmenter les revenus|Réduire les risques|Améliorer les décisions|Gagner du temps|Améliorer l’expérience client'],
+['Les processus clés sont-ils documentés et normalisés?','Non|Partiellement|Oui'],
+['À quelle fréquence surviennent des goulots d’étranglement?','Souvent|Parfois|Rarement'],
+['Quelle part du temps de travail est consacrée aux tâches répétitives?','Plus de 30 %|10–30 %|Moins de 10 %'],
+['À quelle fréquence les erreurs nécessitent-elles une correction manuelle?','Souvent|Parfois|Rarement'],
+['La direction peut-elle mesurer les pertes opérationnelles?','Non|Partiellement|Oui'],
+['Quels systèmes utilisez-vous principalement?','ERP|CRM|Tableurs|Plusieurs plateformes|Papier / manuel|Autre'],
+['Vos systèmes échangent-ils efficacement les informations?','Non|Partiellement|Oui'],
+['Vos données sont-elles fiables et complètes?','Faibles|Variables|Fiables'],
+['À quelle fréquence trouvez-vous des données incohérentes ou dupliquées?','Souvent|Parfois|Rarement'],
+['La direction dispose-t-elle d’indicateurs fiables et à jour?','Non|Partiellement|Oui'],
+['Qu’est-ce qui motiverait le plus votre adoption de l’IA?','Réduction des coûts|Croissance des revenus|Décisions plus rapides|Réduction des risques|Réduction de la charge de travail|Expérience client|Aucun besoin actuel'],
+['Quelle tâche aimeriez-vous surtout confier à l’IA?','Traitement de documents|Rapports|Service client|Exécution de processus|Prévisions|Vérification des données|Autre|Aucune'],
+['À quelles applications souhaitez-vous intégrer l’IA?','ERP|CRM|Courriel / documents|Tableurs|Applications personnalisées|Plusieurs systèmes|Aucune'],
+['Des prévisions intelligentes amélioreraient-elles vos décisions?','Non|Possiblement|Oui'],
+['Le traitement automatisé des documents réduirait-il votre charge de travail?','Non|Possiblement|Oui'],
+['La surveillance continue et la détection des anomalies seraient-elles utiles?','Non|Possiblement|Oui'],
+['Des agents IA exécutant des processus avec approbation humaine seraient-ils utiles?','Non|Possiblement|Oui'],
+['Utilisez-vous déjà des solutions d’IA?','Non|Projet pilote|Utilisation régulière'],
+['Quel est le principal obstacle à l’adoption de l’IA?','Coût|Qualité des données|Sécurité / confidentialité|Compétences|Complexité de l’intégration|Rentabilité incertaine|Aucun obstacle|Pas intéressé'],
+['Les données historiques sont-elles accessibles pour analyse?','Non|Partiellement|Oui'],
+['Les données sensibles et les permissions sont-elles bien contrôlées?','Non|Partiellement|Oui'],
+['Les employés sont-ils prêts à adopter de nouvelles technologies?','Non|Partiellement|Oui'],
+['Depuis combien de temps votre entreprise est-elle en activité?','Moins de 2 ans|2–5 ans|6–10 ans|11–20 ans|Plus de 20 ans'],
+['Quel résultat mesurable justifierait un investissement en IA?','Heures économisées|Réduction des coûts|Hausse des revenus|Moins d’erreurs|Réduction des risques|Décisions plus rapides|Incertain'],
+['Quel budget prévoyez-vous pour la mise en œuvre (CAD)?','Moins de 2 500 $|2 500–10 000 $|10 000–50 000 $|Plus de 50 000 $|Indécis|Préfère ne pas répondre'],
+['Quand souhaitez-vous mettre en œuvre une solution?','Dans les 30 jours|1–3 mois|3–6 mois|Plus tard|Exploration seulement|Préfère ne pas répondre']
+].map(([prompt,options])=>({prompt,options:options.split('|')}));
+export const frText={
+'Business Intelligence Scanner':'Analyseur d’intelligence d’affaires',
+'Free, indicative self-assessment. Not an audit or guarantee of savings. No registration required. Answers remain in this browser unless you choose to share them.':'Autoévaluation gratuite et indicative, ni audit ni garantie d’économies. Sans inscription. Les réponses restent dans ce navigateur sauf partage volontaire.',
+'Discover business improvements, AI opportunities and integration needs in up to 30 short questions.':'Découvrez les améliorations, les possibilités liées à l’IA et les besoins d’intégration en 30 questions maximum.',
+'Start assessment':'Commencer','Assessment progress':'Progression','Select one answer':'Choisissez une réponse',' (optional)':' (facultatif)','See my results':'Voir mes résultats','Next':'Suivant','Back':'Retour','Skip':'Passer','Your assessment results':'Vos résultats','Business maturity':'Maturité organisationnelle','AI readiness':'Préparation à l’IA','AI opportunity (selected use cases)':'Potentiel IA (cas étudiés)','Suggested next step':'Prochaine étape suggérée','Validate foundations first':'Valider les fondations en priorité','Evaluate a controlled pilot':'Évaluer un projet pilote contrôlé','Recommendations are based on your answers and require validation with actual business data.':'Les recommandations reposent sur vos réponses et doivent être validées avec des données réelles.',' Include my scores and answers in my consulting inquiry (optional).':' Joindre mes scores et réponses à ma demande (facultatif).','Discuss your results':'Discuter de vos résultats','Start again':'Recommencer','Assess your business — free':'Évaluez votre entreprise — gratuit','The inquiry is too long to include the assessment. Your existing text was preserved.':'La demande est trop longue pour inclure l’évaluation. Votre texte a été conservé.',
+'Data verification and preparation (VERIDADE — planned solution)':'Vérification et préparation des données (VERIDADE — solution prévue)',
+'Review permissions, privacy and human approval before AI deployment':'Vérifier les permissions, la confidentialité et l’approbation humaine avant le déploiement de l’IA',
+'ERP / CRM and application integration discovery':'Analyse des intégrations ERP / CRM et applications',
+'Forecasting and predictive analytics':'Prévisions et analyse prédictive','Document processing automation':'Automatisation du traitement documentaire','Operational monitoring and anomaly detection':'Surveillance opérationnelle et détection des anomalies','Human-approved workflow automation':'Automatisation avec approbation humaine','Process improvement and repetitive-task analysis':'Amélioration des processus et analyse des tâches répétitives','Reporting and decision intelligence':'Rapports et aide à la décision','Customer support workflow discovery':'Analyse des processus de service client'
+};
