@@ -16,6 +16,43 @@ es:['Compartir respuestas para investigación de mercado privada (opcional)','Ac
 ar:['مشاركة الإجابات لأبحاث السوق الخاصة (اختياري)','أوافق على إرسال إجاباتي واللغة والدرجات إلى مالك الموقع لأبحاث السوق. لا يُطلب الاسم أو البريد الإلكتروني.','مشاركة الإجابات','تم حفظ الإجابات. شكراً.','تعذر تأكيد الحفظ. حاول مجدداً.','جارٍ التحقق…','التحقق غير متاح. حاول مجدداً.'],
 'pt-BR':['Compartilhar respostas para pesquisa de mercado privada (opcional)','Concordo em enviar minhas respostas, idioma e pontuações ao proprietário do site para pesquisa de mercado. Não solicitamos nome ou e-mail.','Compartilhar respostas','Respostas salvas. Obrigado.','Não foi possível confirmar o armazenamento. Tente novamente.','Verificando…','Verificação indisponível. Tente novamente.']
 };
+
+const replyText={
+en:['I would like to be contacted to discuss my assessment results.','Company name (optional)','Business email (required)','Request a reply','Your email, optional company name and assessment scores will be sent to Enzo Safadi through Formspree to respond to this request. No purchase is required. Your detailed answers are not included.'],
+fr:['Je souhaite être contacté pour discuter des résultats de mon évaluation.','Nom de l’entreprise (facultatif)','Courriel professionnel (obligatoire)','Demander une réponse','Votre courriel, le nom facultatif de votre entreprise et vos scores seront transmis à Enzo Safadi via Formspree pour répondre à cette demande. Aucun achat requis. Vos réponses détaillées ne sont pas incluses.'],
+es:['Deseo que se pongan en contacto conmigo para comentar los resultados de mi evaluación.','Nombre de la empresa (opcional)','Correo electrónico empresarial (obligatorio)','Solicitar una respuesta','Su correo, el nombre opcional de su empresa y las puntuaciones se enviarán a Enzo Safadi mediante Formspree para responder a esta solicitud. No es necesario realizar ninguna compra. No se incluyen las respuestas detalladas.'],
+ar:['أرغب في أن يتم التواصل معي لمناقشة نتائج تقييمي.','اسم الشركة (اختياري)','البريد الإلكتروني للعمل (مطلوب)','طلب رد','سيُرسل بريدك الإلكتروني واسم شركتك الاختياري ودرجات التقييم إلى إنزو صفدي عبر Formspree للرد على طلبك. لا يلزم الشراء. لن تُرسل إجاباتك التفصيلية.'],
+'pt-BR':['Gostaria de ser contatado para discutir os resultados da minha avaliação.','Nome da empresa (opcional)','E-mail profissional (obrigatório)','Solicitar retorno','Seu e-mail, o nome opcional da empresa e as pontuações serão enviados a Enzo Safadi pelo Formspree para responder a esta solicitação. Nenhuma compra é necessária. Suas respostas detalhadas não serão incluídas.']
+};
+const replyState={selected:false,company:'',email:''};
+function resetReply(){replyState.selected=false;replyState.company='';replyState.email='';}
+function appendReply(host,r,el){
+ const endpoint=document.querySelector('#consulting-inquiry')?.getAttribute('action');
+ if(!endpoint)return;
+ const lang=document.documentElement.lang, words=replyText[lang]??replyText.en;
+ const form=el('form',undefined,'diagnostic-request');form.id='bis-reply-form';form.action=endpoint;form.method='POST';
+ const choice=el('label'), opt=el('input');opt.type='checkbox';opt.id='bis-reply-opt-in';opt.checked=replyState.selected;
+ choice.append(opt,document.createTextNode(' '+words[0]));form.append(choice);
+ const fieldset=el('fieldset');fieldset.id='bis-reply-fields';opt.setAttribute('aria-controls',fieldset.id);
+ const hidden=(name,value)=>{const n=el('input');n.type='hidden';n.name=name;n.value=String(value);fieldset.append(n);};
+ hidden('_subject','Website assessment — reply requested');hidden('contact_consent','yes');hidden('language',lang);
+ hidden('business_maturity',r.businessMaturity);hidden('ai_readiness',r.aiReadiness);hidden('ai_opportunity',r.aiOpportunity);
+ const trap=el('div',undefined,'form-trap');trap.setAttribute('aria-hidden','true');const gotcha=el('input');gotcha.type='text';gotcha.name='_gotcha';gotcha.tabIndex=-1;gotcha.autocomplete='off';trap.append(gotcha);fieldset.append(trap);
+ const field=(name,label,type,required,max,auto)=>{
+  const wrapper=el('label',label), input=el('input');input.name=name;input.type=type;input.required=required;input.maxLength=max;input.autocomplete=auto;input.value=replyState[name];
+  if(type==='email'){input.dir='ltr';input.inputMode='email';}
+  input.addEventListener('input',()=>{replyState[name]=input.value;});wrapper.append(input);fieldset.append(wrapper);return input;
+ };
+ const company=field('company',words[1],'text',false,160,'organization');
+ const email=field('email',words[2],'email',true,254,'email');
+ const note=el('p',words[4],'diagnostic-note');note.id='bis-reply-note';email.setAttribute('aria-describedby',note.id);fieldset.append(note);
+ const submit=el('button',words[3],'button');submit.type='submit';fieldset.append(submit);form.append(fieldset);
+ const sync=()=>{fieldset.hidden=!opt.checked;fieldset.disabled=!opt.checked;opt.setAttribute('aria-expanded',String(opt.checked));};
+ opt.addEventListener('change',()=>{replyState.selected=opt.checked;if(!opt.checked){resetReply();company.value='';email.value='';}sync();});
+ form.addEventListener('submit',event=>{if(!opt.checked||!email.validity.valid){event.preventDefault();}});
+ sync();host.append(form);
+}
+
 let turnstileLoader;
 function loadTurnstile(){
  if(window.turnstile)return Promise.resolve(window.turnstile);
@@ -80,8 +117,9 @@ function render(focus=false){
  host.append(el('h3',labels[1]));for(const comment of executiveComments(answers,r,document.documentElement.lang))host.append(el('p',comment));host.append(el('h3','Suggested next step'),el('p',r.deploymentGate));const list=el('ul');r.recommendations.slice(0,3).forEach(v=>list.append(el('li',v)));host.append(list,el('p','Recommendations are based on your answers and require validation with actual business data.','diagnostic-note'));
  const limitation=limitations[document.documentElement.lang]??limitations.en;const notice=el('div',undefined,'bis-limitations');notice.style.color='#ff9a9a';const heading=el('h3',limitation[0]);const body=el('p',limitation[1]);heading.style.color='inherit';body.style.color='inherit';notice.append(heading,body);host.append(notice);
  appendCollection(host,answers,el);
+ appendReply(host,r,el);
  const share=el('label');const check=el('input');check.type='checkbox';check.checked=shareSelected;check.addEventListener('change',()=>{shareSelected=check.checked;});share.append(check,document.createTextNode(t(' Include my scores and answers in my consulting inquiry (optional).')));host.append(share);
- const a=el('a','Discuss your results','button');a.href='#diagnostic-request';a.addEventListener('click',()=>{emit('bis_assessment_click');if(!check.checked)return;const field=document.querySelector('#consulting-inquiry textarea[name="message"]');if(!field)return;const summary='Assessment V2 — maturity '+r.businessMaturity+'/100; AI readiness '+r.aiReadiness+'/100; AI opportunity '+r.aiOpportunity+'/100.\n'+QUESTIONS.map(q=>q.prompt+' '+(r.answers[q.id]??'Skipped')).join('\n');if(!field.value.includes(summary)){const combined=(field.value?field.value+'\n\n':'')+summary;if(field.maxLength<0||combined.length<=field.maxLength)field.value=combined;else window.alert(t('The inquiry is too long to include the assessment. Your existing text was preserved.'));}});host.append(a,' ',button('Back',()=>{if(collectionBusy)return;collectionSaved=false;step--;render(true);},'bis-reset'),' ',button('Start again',()=>{if(collectionBusy)return;for(const k of Object.keys(answers))delete answers[k];collectionSaved=false;step=-1;started=false;shareSelected=false;render();},'bis-reset'));
+ const a=el('a','Discuss your results','button');a.href='#diagnostic-request';a.addEventListener('click',()=>{emit('bis_assessment_click');if(!check.checked)return;const field=document.querySelector('#consulting-inquiry textarea[name="message"]');if(!field)return;const summary='Assessment V2 — maturity '+r.businessMaturity+'/100; AI readiness '+r.aiReadiness+'/100; AI opportunity '+r.aiOpportunity+'/100.\n'+QUESTIONS.map(q=>q.prompt+' '+(r.answers[q.id]??'Skipped')).join('\n');if(!field.value.includes(summary)){const combined=(field.value?field.value+'\n\n':'')+summary;if(field.maxLength<0||combined.length<=field.maxLength)field.value=combined;else window.alert(t('The inquiry is too long to include the assessment. Your existing text was preserved.'));}});host.append(a,' ',button('Back',()=>{if(collectionBusy)return;collectionSaved=false;resetReply();step--;render(true);},'bis-reset'),' ',button('Start again',()=>{if(collectionBusy)return;for(const k of Object.keys(answers))delete answers[k];collectionSaved=false;resetReply();step=-1;started=false;shareSelected=false;render();},'bis-reset'));
  }
  if(focus)focusTitle();
 }
