@@ -73,6 +73,11 @@ def article_page(a,articles,lang):
     return head(lang,t["title"],t["description"],slug,a["published"])+header(lang,slug)+f'''<main id="main" class="reading"><a class="back" href="{path(lang)}">{'→' if lang=='ar' else '←'} {e(c["back"])}</a><article class="essay"><header class="essay-header"><p class="category">{e(c[a["category"]])}</p><h1>{e(t["title"])}</h1><div class="article-meta"><a href="{e(home(lang,"about"))}">{e(a["author"])}</a><time datetime="{a["published"]}">{e(date_label(a["published"],lang))}</time></div><p class="lead">{e(t["lead"])}</p></header><div class="essay-content">{sections}</div></article>
 <section class="feedback" data-article="{slug}" data-labels="{feedback_data}"><h2>{e(c["feedback"])}</h2><p class="feedback-pending">{e(c["pending"])}</p><div class="vote-controls" hidden><div class="actions"><button type="button" data-vote="like" aria-pressed="false">{e(c["like"])} <span data-count="like">—</span></button><button type="button" data-vote="dislike" aria-pressed="false">{e(c["dislike"])} <span data-count="dislike">—</span></button></div><p class="fine">{e(c["privacy"])}</p><div class="turnstile-slot"></div><p class="feedback-status" role="status" aria-live="polite"></p></div><a class="share-link" href="{e(share)}" target="_blank" rel="noopener noreferrer">{e(c["share"])}</a></section>
 {cta(lang)}<aside class="related"><h2>{e(c["related"])}</h2><ul>{other}</ul></aside></main>'''+footer()
+MIN_ENGLISH_BODY_WORDS = 550
+def article_body_words(t):
+    body = " ".join([t["lead"]] + [p for section in t["sections"] for p in section["paragraphs"] + section.get("list", [])])
+    return len(re.findall(r"\b[\w]+(?:[-’'][\w]+)*\b", body))
+
 def load_articles():
     articles=[json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT/"perspectives/content").glob("*.json"))]
     seen=set()
@@ -80,6 +85,8 @@ def load_articles():
         slug=a["slug"]; assert re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*",slug) and slug not in seen;seen.add(slug)
         datetime.date.fromisoformat(a["published"]); assert a["category"] in ("ai","engineering")
         assert set(a["locales"])==set(LANGS)
+        if article_body_words(a["locales"]["en"]) < MIN_ENGLISH_BODY_WORDS:
+            raise ValueError(f"{slug}: English body must contain at least {MIN_ENGLISH_BODY_WORDS} words (approximately one US Letter page).")
         for t in a["locales"].values():
             assert all(t.get(k) for k in ("title","description","lead","sections"))
             assert all(s["heading"] and s["paragraphs"] for s in t["sections"])
