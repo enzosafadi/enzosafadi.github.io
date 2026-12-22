@@ -36,7 +36,7 @@ def head(lang,title,description,slug="",published=None):
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KFC9MPNQ"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());</script>
 <link rel="stylesheet" href="/perspectives/perspectives.css?v=20261222">
-<script defer src="/perspectives/voting/config.js?v=1"></script><script defer src="/perspectives/perspectives.js?v=20261222"></script>
+<script defer src="/perspectives/voting/config.js?v=2"></script><script defer src="/perspectives/perspectives.js?v=20261222"></script>
 </head><body>'''
 def header(lang,slug=""):
     c=COPY[lang]
