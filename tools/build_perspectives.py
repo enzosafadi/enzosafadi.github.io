@@ -44,7 +44,10 @@ def header(lang,slug=""):
     links+=f'<a href="{path(lang)}" aria-current="page">{e(c["name"])}</a><a href="{e(home(lang,"projects"))}">{e(c["portfolio"])}</a>'
     langlinks="".join(f'<a href="{path(l,slug)}" lang="{l}" hreflang="{l}"'+(' aria-current="page"' if lang==l else '')+f'>{e(label)}</a>' for l,label in LANG_LABELS.items())
     return f'<a class="skip" href="#main">{e(c["skip"])}</a><header class="site-header"><a class="brand" href="{e(home(lang,"about"))}">Hamza Enzo Safadi</a><nav>{links}</nav><nav class="languages" aria-label="Language">{langlinks}</nav></header>'
-def footer(): return '<footer>© 2026 Hamza Enzo Safadi</footer></body></html>\n'
+VOTING_PRIVACY_LABEL = {"en":"Voting privacy", "fr":"Confidentialité des votes", "ar":"خصوصية التصويت", "es":"Privacidad de los votos", "pt-BR":"Privacidade dos votos"}
+def footer(lang=None):
+    privacy = f'<details class="voting-privacy"><summary>{e(VOTING_PRIVACY_LABEL[lang])}</summary><p>{e(COPY[lang]["privacy"])}</p></details>' if lang else ""
+    return f'<footer>© 2026 Hamza Enzo Safadi{privacy}</footer></body></html>\n'
 def date_label(date,lang):
     # First edition has a localized full date; future dates use an ISO date to avoid incorrect localization.
     return COPY[lang]["date"] if date == "2026-12-22" else date
@@ -71,8 +74,8 @@ def article_page(a,articles,lang):
     feedback_data=e(json.dumps({k:c[k] for k in ("working","saved","failed","verify","unavailable")},ensure_ascii=False))
     other="".join(f'<li><a href="{path(lang,b["slug"])}">{e(b["locales"][lang]["title"])}</a></li>' for b in articles if b["slug"]!=slug)
     return head(lang,t["title"],t["description"],slug,a["published"])+header(lang,slug)+f'''<main id="main" class="reading"><a class="back" href="{path(lang)}">{'→' if lang=='ar' else '←'} {e(c["back"])}</a><article class="essay"><header class="essay-header"><p class="category">{e(c[a["category"]])}</p><h1>{e(t["title"])}</h1><div class="article-meta"><a href="{e(home(lang,"about"))}">{e(a["author"])}</a><time datetime="{a["published"]}">{e(date_label(a["published"],lang))}</time></div><p class="lead">{e(t["lead"])}</p></header><div class="essay-content">{sections}</div></article>
-<section class="feedback" data-article="{slug}" data-labels="{feedback_data}"><h2>{e(c["feedback"])}</h2><p class="feedback-pending">{e(c["pending"])}</p><div class="vote-controls" hidden><div class="actions"><button type="button" data-vote="like" aria-pressed="false">{e(c["like"])} <span data-count="like">—</span></button><button type="button" data-vote="dislike" aria-pressed="false">{e(c["dislike"])} <span data-count="dislike">—</span></button></div><p class="fine">{e(c["privacy"])}</p><div class="turnstile-slot"></div><p class="feedback-status" role="status" aria-live="polite"></p></div><a class="share-link" href="{e(share)}" target="_blank" rel="noopener noreferrer">{e(c["share"])}</a></section>
-{cta(lang)}<aside class="related"><h2>{e(c["related"])}</h2><ul>{other}</ul></aside></main>'''+footer()
+<section class="feedback" data-article="{slug}" data-labels="{feedback_data}"><h2>{e(c["feedback"])}</h2><p class="feedback-pending">{e(c["pending"])}</p><div class="vote-controls" hidden><div class="actions"><button type="button" data-vote="like" aria-pressed="false">{e(c["like"])} <span data-count="like">—</span></button><button type="button" data-vote="dislike" aria-pressed="false">{e(c["dislike"])} <span data-count="dislike">—</span></button></div><div class="turnstile-slot"></div><p class="feedback-status" role="status" aria-live="polite"></p></div><a class="share-link" href="{e(share)}" target="_blank" rel="noopener noreferrer">{e(c["share"])}</a></section>
+{cta(lang)}<aside class="related"><h2>{e(c["related"])}</h2><ul>{other}</ul></aside></main>'''+footer(lang)
 MIN_ENGLISH_BODY_WORDS = 550
 def article_body_words(t):
     body = " ".join([t["lead"]] + [p for section in t["sections"] for p in section["paragraphs"] + section.get("list", [])])

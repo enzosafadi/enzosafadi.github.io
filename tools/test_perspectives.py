@@ -37,6 +37,9 @@ class TestPerspectives(unittest.TestCase):
       self.assertTrue((ROOT/href.strip("/")/"index.html").exists(),href)
     if article:
      self.assertEqual(page.feedback,[slug]);self.assertTrue(any("linkedin.com/sharing" in x for x in page.links if x))
+     markup=p.read_text(); feedback=markup.split('<section class="feedback"',1)[1].split('</section>',1)[0]
+     self.assertNotIn(gen.e(gen.COPY[lang]["privacy"]),feedback)
+     self.assertIn('<details class="voting-privacy"><summary>',markup.split('<footer>',1)[1])
     else:
      self.assertIn(gen.path(lang,articles[0]["slug"]),page.links)
  def test_sitemap(self):
