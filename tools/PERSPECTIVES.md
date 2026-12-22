@@ -3,6 +3,8 @@
 Only authorized repository editors can publish articles. Do not put private
 drafts or confidential client data into this public repository.
 
+**Editorial minimum:** Each article must be approximately one US Letter (8.5 × 11 inch) page or longer. The publishing check requires at least 550 English body words (excluding title and section headings). Expand brief ideas with substantive analysis, examples and practical guidance; always preserve the owner’s longer contributions. Translated editions should preserve the content, not mechanically match English word counts.
+
 1. Create a JSON file in perspectives/content, using an existing article as
    the template. Each article has a unique slug, publication date, author,
    category, and text in English, French, Arabic, Spanish, and Brazilian
