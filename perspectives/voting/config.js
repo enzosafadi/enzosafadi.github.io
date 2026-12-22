@@ -1,3 +1,2 @@
-// Enable only after the Worker and Turnstile widget have been deployed and verified.
-// Never put a secret key in a public GitHub Pages file.
-window.PERSPECTIVES_VOTING = Object.freeze({endpoint:"",siteKey:""});
+// Public configuration; never put a secret key in a public GitHub Pages file.
+window.PERSPECTIVES_VOTING = Object.freeze({endpoint:"https://perspectives-voting.enzo-safadi.workers.dev",siteKey:"0x4AAAAAAG8fBraTQl_f97oV"});
