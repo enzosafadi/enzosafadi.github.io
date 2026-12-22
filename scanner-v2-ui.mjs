@@ -124,7 +124,7 @@ function render(focus=false){
  if(focus)focusTitle();
 }
 function advance(){step++;if(step===QUESTIONS.length)emit('bis_complete');render(true);}
-for(const parent of [document.querySelector('#about .hero-copy'),document.querySelector('#consulting .experience-intro .contact-links')]){if(parent){const a=el('a','Assess your business — free','button bis-entry');a.href='#assessment';parent.append(' ',a);}}
+for(const parent of [document.querySelector('#about .hero-copy'),document.querySelector('#consulting .experience-intro .contact-links')]){if(parent&&!parent.querySelector('a.bis-entry[href="#assessment"]')){const a=el('a','Assess your business — free','button bis-entry');a.href='#assessment';parent.append(' ',a);}}
 host.addEventListener('assessment-collection-finished',()=>render());
 render();
 new MutationObserver(()=>{if(!collectionBusy)render();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
