@@ -7,6 +7,27 @@
    const filter=()=>{const q=norm(search.value.trim());let shown=0;for(const card of cards){const visible=(!select.value||card.dataset.category===select.value)&&norm(card.dataset.search).includes(q);card.hidden=!visible;shown+=Number(visible);}empty.hidden=shown>0;};
    search.addEventListener('input',filter);select.addEventListener('change',filter);filter();
  }
+ const feedback=document.querySelector('.feedback[data-article]');
+ if(feedback && !feedback.querySelector('.copy-link-button')){
+   const share=feedback.querySelector('.share-link');
+   if(share){
+     const button=document.createElement('button');
+     button.type='button';button.className='copy-link-button';button.textContent='Copy link';
+     const status=document.createElement('span');status.className='copy-link-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+     share.insertAdjacentElement('afterend',button);button.insertAdjacentElement('afterend',status);
+     button.addEventListener('click',async()=>{
+       const url=document.querySelector('link[rel="canonical"]')?.href||location.href;
+       try{
+         if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+         else{
+           const area=document.createElement('textarea');area.value=url;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();
+           const ok=document.execCommand('copy');area.remove();if(!ok)throw Error('Copy unavailable');
+         }
+         button.textContent='Copied!';status.textContent='Link copied';
+       }catch{status.textContent='Unable to copy. Use your browser share menu.';}
+     });
+   }
+ }
  const section=document.querySelector('.feedback[data-article]'),cfg=window.PERSPECTIVES_VOTING;
  if(!section||!cfg?.endpoint||!cfg?.siteKey)return;
  const article=section.dataset.article,labels=JSON.parse(section.dataset.labels);
